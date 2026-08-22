@@ -1,0 +1,72 @@
+:host {
+  --ink: #1B2A4A;
+  --ink-soft: #3B4A6B;
+  --brass: #8B6F47;
+  --paper-line: #E4DFD3;
+  --muted: #7A7568;
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.login-wrap {
+  max-width: 320px;
+  margin: 80px auto;
+  padding: 32px;
+  border: 1px solid var(--paper-line);
+  border-radius: 12px;
+  text-align: center;
+}
+.firm-mark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 4px;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0 2px;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13.5px;
+  box-sizing: border-box;
+}
+input:focus {
+  outline: none;
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.12);
+}
+button {
+  width: 100%;
+  padding: 10px;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+button:hover:not(:disabled) { background: var(--ink-soft); }
+button:disabled { opacity: 0.6; cursor: default; }
+.error {
+  color: #A32D2D;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}

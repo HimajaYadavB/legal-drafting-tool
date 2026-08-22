@@ -1,0 +1,199 @@
+<div class="wrap">
+
+  <!-- FORM PANEL -->
+  <div class="panel">
+    <div class="firm-mark">Internal drafting tool</div>
+    <h1>BVM Associates</h1>
+    <p class="adv">B. Venkatamuni, B.A., B.L. — Advocate</p>
+
+    <div class="tabs">
+      <div class="tab" [class.active]="mode === 'notice'" (click)="setMode('notice')">Legal Notice</div>
+      <div class="tab" [class.active]="mode === 'plaint'" (click)="setMode('plaint')">Plaint</div>
+    </div>
+
+    <ng-container *ngIf="mode === 'notice'">
+      <div class="section-label">Sender</div>
+      <div class="field-group">
+        <label>Sender name</label>
+        <input [(ngModel)]="notice.senderName" placeholder="e.g. Rohan Mehta">
+      </div>
+      <div class="field-group">
+        <label>Sender address</label>
+        <textarea [(ngModel)]="notice.senderAddress" placeholder="Full postal address"></textarea>
+      </div>
+
+      <div class="section-label">Recipient</div>
+      <div class="field-group">
+        <label>Recipient name</label>
+        <input [(ngModel)]="notice.recipientName" placeholder="e.g. ABC Enterprises">
+      </div>
+      <div class="field-group">
+        <label>Recipient address</label>
+        <textarea [(ngModel)]="notice.recipientAddress" placeholder="Full postal address"></textarea>
+      </div>
+
+      <div class="section-label">The Dispute</div>
+      <div class="field-group">
+        <label>Facts / background</label>
+        <textarea [(ngModel)]="notice.facts" placeholder="What happened, when, and how" style="min-height:100px"></textarea>
+      </div>
+      <div class="field-group">
+        <label>Demand / relief sought</label>
+        <textarea [(ngModel)]="notice.demand" placeholder="What the recipient must do"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field-group">
+          <label>Days to comply</label>
+          <input [(ngModel)]="notice.daysToComply">
+        </div>
+        <div class="field-group">
+          <label>Notice date</label>
+          <input type="date" [(ngModel)]="notice.date">
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="mode === 'plaint'">
+      <div class="section-label">Court</div>
+      <div class="field-group">
+        <label>Court name &amp; place</label>
+        <input [(ngModel)]="plaint.court" placeholder="e.g. Court of the Civil Judge, Bengaluru">
+      </div>
+
+      <div class="section-label">Parties</div>
+      <div class="field-group">
+        <label>Plaintiff (name, description, address)</label>
+        <textarea [(ngModel)]="plaint.plaintiff"></textarea>
+      </div>
+      <div class="field-group">
+        <label>Defendant (name, description, address)</label>
+        <textarea [(ngModel)]="plaint.defendant"></textarea>
+      </div>
+
+      <div class="section-label">Cause of Action</div>
+      <div class="field-group">
+        <label>Facts</label>
+        <textarea [(ngModel)]="plaint.facts" style="min-height:100px"></textarea>
+      </div>
+      <div class="field-group">
+        <label>Relief claimed</label>
+        <textarea [(ngModel)]="plaint.relief"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field-group">
+          <label>Valuation</label>
+          <input [(ngModel)]="plaint.valuation" placeholder="₹ amount">
+        </div>
+        <div class="field-group">
+          <label>Filing date</label>
+          <input type="date" [(ngModel)]="plaint.date">
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="section-label">Matter type</div>
+    <div class="field-group">
+      <select [(ngModel)]="matterType">
+        <option *ngFor="let m of matterTypes" [value]="m">{{ m }}</option>
+      </select>
+    </div>
+
+    <div class="note">
+      The panel below is a live preview only. Click "Generate with AI" to get
+      the real drafted document from BVM's backend. Not legal advice —
+      review before it is sent or filed.
+    </div>
+  </div>
+
+  <!-- PREVIEW PANEL -->
+  <div class="preview-wrap">
+    <div class="toolbar">
+      <button class="action primary" (click)="generate()" [disabled]="loading">
+        {{ loading ? 'Generating…' : 'Generate with AI' }}
+      </button>
+      <button class="action" (click)="copyToClipboard()" [disabled]="!draftResult">Copy text</button>
+      <button class="action" (click)="print()">Print / Save as PDF</button>
+    </div>
+
+    <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="doc" *ngIf="draftResult">
+      <app-letterhead></app-letterhead>
+      <div class="doc-inner">
+        <p class="warning" *ngIf="draftResult.missingRequiredFields.length">
+          Missing required fields: {{ draftResult.missingRequiredFields.join(', ') }}
+        </p>
+        <pre class="draft-text">{{ draftResult.draftText }}</pre>
+        <p class="clause-note" *ngIf="draftResult.usedClauses.length">
+          Referenced {{ draftResult.usedClauses.length }} similar past clause(s).
+        </p>
+      </div>
+    </div>
+
+    <div class="doc" *ngIf="!draftResult">
+      <app-letterhead></app-letterhead>
+
+      <div class="doc-inner" *ngIf="mode === 'notice'">
+        <p class="right">Date: {{ notice.date ? formattedDate(notice.date) : '[date]' }}</p>
+        <div class="party-block">
+          <span class="role-tag">To,</span><br>
+          {{ notice.recipientName || '[Recipient name]' }}<br>
+          {{ notice.recipientAddress || '[recipient address]' }}
+        </div>
+        <h2 class="title">Legal notice</h2>
+        <p>
+          Under instructions from and on behalf of my client,
+          <strong>{{ notice.senderName || '[Sender name]' }}</strong>,
+          residing at {{ notice.senderAddress || '[sender address]' }}, I address you this notice as follows:
+        </p>
+        <p><span class="field-num">1.</span>{{ notice.facts || '[Facts of the dispute]' }}</p>
+        <p>
+          <span class="field-num">2.</span>
+          My client hereby calls upon you to, within <strong>{{ notice.daysToComply || '15' }} days</strong>
+          of receipt: {{ notice.demand || '[state the demand]' }}
+        </p>
+        <p>
+          <span class="field-num">3.</span>
+          Failing compliance, my client shall be constrained to initiate appropriate legal proceedings,
+          entirely at your risk, cost and consequences.
+        </p>
+        <div class="sign-block">
+          Yours faithfully,
+          <div class="sign-line">
+            B. Venkatamuni, Advocate<br>
+            Counsel for {{ notice.senderName || '[Sender name]' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-inner" *ngIf="mode === 'plaint'">
+        <div class="court-line">{{ plaint.court || '[Court name and place]' }}</div>
+        <div class="subline">Suit No. [to be assigned]</div>
+        <hr>
+        <div class="party-block">
+          <span class="role-tag">Plaintiff</span><br>
+          {{ plaint.plaintiff || '[Plaintiff name, description, address]' }}
+        </div>
+        <div class="vs">— Versus —</div>
+        <div class="party-block">
+          <span class="role-tag">Defendant</span><br>
+          {{ plaint.defendant || '[Defendant name, description, address]' }}
+        </div>
+        <h2 class="title">Plaint</h2>
+        <p><span class="field-num">1.</span>{{ plaint.facts || '[Facts constituting the cause of action]' }}</p>
+        <p>
+          <span class="field-num">2.</span>
+          The suit is valued at {{ plaint.valuation || '[valuation]' }} for court fee and jurisdiction purposes.
+        </p>
+        <h2 class="title small">Prayer</h2>
+        <p>{{ plaint.relief || '[State the specific relief sought]' }}</p>
+        <div class="sign-block">
+          Place: ____________<br>
+          Date: {{ plaint.date ? formattedDate(plaint.date) : '[date]' }}
+          <div class="sign-line">Plaintiff / B. Venkatamuni, Counsel for Plaintiff</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

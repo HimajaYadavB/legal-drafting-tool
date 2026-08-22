@@ -1,0 +1,19 @@
+{
+  "documentType": "notice",
+  "requiredFields": [
+    "senderName",
+    "senderAddress",
+    "recipientName",
+    "recipientAddress",
+    "facts",
+    "demand",
+    "daysToComply"
+  ],
+  "sections": [
+    "recipient block",
+    "facts of the dispute",
+    "demand with compliance deadline",
+    "consequence of non-compliance",
+    "signature block"
+  ]
+}

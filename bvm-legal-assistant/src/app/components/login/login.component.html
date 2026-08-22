@@ -1,0 +1,14 @@
+<div class="login-wrap">
+  <div class="firm-mark">Internal drafting tool</div>
+  <h1>BVM Associates</h1>
+  <p class="subtitle">Sign in to draft documents</p>
+
+  <input [(ngModel)]="username" placeholder="Username" (keyup.enter)="submit()" autocomplete="username">
+  <input [(ngModel)]="password" type="password" placeholder="Password" (keyup.enter)="submit()" autocomplete="current-password">
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <button (click)="submit()" [disabled]="loading">
+    {{ loading ? 'Signing in…' : 'Sign in' }}
+  </button>
+</div>

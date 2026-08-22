@@ -1,0 +1,20 @@
+{
+  "documentType": "plaint",
+  "requiredFields": [
+    "court",
+    "plaintiff",
+    "defendant",
+    "facts",
+    "jurisdictionBasis",
+    "relief",
+    "valuation"
+  ],
+  "sections": [
+    "cause title (court, plaintiff, defendant)",
+    "facts constituting cause of action",
+    "jurisdiction statement",
+    "valuation statement",
+    "prayer / relief",
+    "verification"
+  ]
+}

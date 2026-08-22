@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets - never commit
+.env
+
+# Client data - never commit, never sync to a public/shared remote.
+# If you ever add a remote for backup, make sure it's a private repo
+# you control, or better, keep data/ out of git entirely and back it
+# up separately with encryption.
+data/raw-samples/*
+data/processed/*
+data/vector-db/*
+!data/raw-samples/.gitkeep
+!data/processed/.gitkeep
+!data/vector-db/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
